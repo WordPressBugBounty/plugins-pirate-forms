@@ -312,7 +312,7 @@ class PirateForms_Public {
 					'required_msg' => $pirate_forms_options['pirateformsopt_label_err_name'],
 					'type'         => 'text',
 					'id'           => 'pirate-forms-contact-name',
-					'value'        => empty( $thank_you_message ) && isset( $_REQUEST['pirate-forms-contact-name'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['pirate-forms-contact-name'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification
+					'value'        => empty( $thank_you_message ) && isset( $_REQUEST['pirate-forms-contact-name'] ) ? PirateForms_Util::encode_shortcode_delimiters( sanitize_text_field( wp_unslash( $_REQUEST['pirate-forms-contact-name'] ) ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification
 					'wrap_class'   => implode( ' ', $wrap_classes ),
 				];
 			}
@@ -338,7 +338,7 @@ class PirateForms_Public {
 					'required_msg' => $pirate_forms_options['pirateformsopt_label_err_email'],
 					'type'         => 'email',
 					'id'           => 'pirate-forms-contact-email',
-					'value'        => empty( $thank_you_message ) && isset( $_REQUEST['pirate-forms-contact-email'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['pirate-forms-contact-email'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification
+					'value'        => empty( $thank_you_message ) && isset( $_REQUEST['pirate-forms-contact-email'] ) ? PirateForms_Util::encode_shortcode_delimiters( sanitize_text_field( wp_unslash( $_REQUEST['pirate-forms-contact-email'] ) ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification
 					'wrap_class'   => implode( ' ', $wrap_classes ),
 				];
 			}
@@ -364,7 +364,7 @@ class PirateForms_Public {
 					'required_msg' => $pirate_forms_options['pirateformsopt_label_err_subject'],
 					'type'         => 'text',
 					'id'           => 'pirate-forms-contact-subject',
-					'value'        => empty( $thank_you_message ) && isset( $_REQUEST['pirate-forms-contact-subject'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['pirate-forms-contact-subject'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification
+					'value'        => empty( $thank_you_message ) && isset( $_REQUEST['pirate-forms-contact-subject'] ) ? PirateForms_Util::encode_shortcode_delimiters( sanitize_text_field( wp_unslash( $_REQUEST['pirate-forms-contact-subject'] ) ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification
 					'wrap_class'   => implode( ' ', $wrap_classes ),
 				];
 			}
@@ -390,7 +390,7 @@ class PirateForms_Public {
 					'required_msg' => $pirate_forms_options['pirateformsopt_label_err_no_content'],
 					'type'         => 'textarea',
 					'id'           => 'pirate-forms-contact-message',
-					'value'        => empty( $thank_you_message ) && isset( $_REQUEST['pirate-forms-contact-message'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['pirate-forms-contact-message'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification
+					'value'        => empty( $thank_you_message ) && isset( $_REQUEST['pirate-forms-contact-message'] ) ? PirateForms_Util::encode_shortcode_delimiters( sanitize_text_field( wp_unslash( $_REQUEST['pirate-forms-contact-message'] ) ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification
 					'wrap_class'   => implode( ' ', $wrap_classes ),
 				];
 			}
@@ -502,7 +502,7 @@ class PirateForms_Public {
 			$elements[] = [
 				'type'  => 'hidden',
 				'id'    => 'pirate-forms-contact-referrer',
-				'value' => esc_url_raw( wp_unslash( $_SERVER['HTTP_REFERER'] ) ),
+				'value' => PirateForms_Util::encode_shortcode_delimiters( esc_url_raw( wp_unslash( $_SERVER['HTTP_REFERER'] ) ) ),
 			];
 		}
 
@@ -514,7 +514,7 @@ class PirateForms_Public {
 			$elements[] = [
 				'type'  => 'hidden',
 				'id'    => 'referring-page',
-				'value' => ! empty( $src ) ? $src : $ref,
+				'value' => PirateForms_Util::encode_shortcode_delimiters( ! empty( $src ) ? $src : $ref ),
 			];
 		}
 

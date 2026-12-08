@@ -3,7 +3,7 @@ Contributors: wpforms, smub
 Tags:  contact form, forms, smtp, subscribe form, feedback form
 Requires at least: 5.5
 Tested up to: 6.7
-Stable tag: 2.6.1
+Stable tag: 2.6.2
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -143,6 +143,9 @@ Syed Balkhi
 4. Screenshot 4. Enabling SMTP
 
 == Changelog ==
+
+= 2.6.2 - 2026-12-07 =
+* Fixed an issue with shortcodes in prefilled form field values.
 
 = 2.6.1 - 2025-01-20 =
 * Fixed throwing deprecation errors in PHP 8.2+.

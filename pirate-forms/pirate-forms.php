@@ -10,7 +10,7 @@
  * Plugin Name:       Contact Form & SMTP Plugin for WordPress by PirateForms
  * Plugin URI:        http://themeisle.com/plugins/pirate-forms/
  * Description:       Easily creates a nice looking, simple contact form on your WP site.
- * Version:           2.6.1
+ * Version:           2.6.2
  * Requires at least: 5.5
  * Requires PHP:      5.6
  * Author:            WPForms
@@ -31,7 +31,7 @@ if ( ! defined( 'WPINC' ) ) {
 define( 'PIRATEFORMS_NAME', 'Pirate Forms' );
 define( 'PIRATEFORMS_SLUG', 'pirate-forms' );
 define( 'PIRATEFORMS_API_VERSION', '1' );
-define( 'PIRATE_FORMS_VERSION', '2.6.1' );
+define( 'PIRATE_FORMS_VERSION', '2.6.2' );
 define( 'PIRATEFORMS_DIR', trailingslashit( plugin_dir_path( __FILE__ ) ) );
 define( 'PIRATEFORMS_URL', plugin_dir_url( __FILE__ ) );
 define( 'PIRATEFORMS_BASENAME', plugin_basename( __FILE__ ) );

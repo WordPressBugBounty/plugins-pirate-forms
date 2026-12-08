@@ -411,4 +411,21 @@ class PirateForms_Util {
 
 		return $html;
 	}
+
+	/**
+	 * Encode shortcode delimiters so a request value echoed into the form is never run as a shortcode.
+	 *
+	 * The block and the Text widget output are scanned by do_shortcode() again. Browsers decode
+	 * the entities back, so the visible value and the next submission are unchanged.
+	 *
+	 * @since 2.6.2
+	 *
+	 * @param string $value Value taken from the request.
+	 *
+	 * @return string
+	 */
+	public static function encode_shortcode_delimiters( $value ) {
+
+		return str_replace( [ '[', ']' ], [ '&#091;', '&#093;' ], (string) $value );
+	}
 }
